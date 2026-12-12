@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.7.0 — 2026-12-13
 
 Three new tools (20 → 23).
 
