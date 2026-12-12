@@ -27,6 +27,7 @@ from mcp_print.tools.paper import paper_weight_convert
 from mcp_print.tools.pdfcheck import pdf_preflight
 from mcp_print.tools.preflight import preflight_check
 from mcp_print.tools.quote import full_job_quote
+from mcp_print.tools.resolution import image_resolution
 from mcp_print.tools.spot import spot_color_separator
 from mcp_print.tools.substrate import substrate_simulator
 
@@ -730,6 +731,44 @@ def pdf_preflight_tool(file_path: str, target_method: str = "offset") -> dict:
 # ---------------------------------------------------------------------------
 # Resources & prompts
 # ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def image_resolution_tool(
+    pixel_width: int,
+    pixel_height: int,
+    placed_width_mm: float | None = None,
+    placed_height_mm: float | None = None,
+    target_method: str = "offset",
+) -> dict:
+    """Check the effective resolution (PPI) of an image at its placed size.
+
+    Give the image's pixel size and the size it occupies in the layout (width,
+    height, or both). Returns the effective PPI, whether it meets the minimum
+    for the print method, whether the placement stretches the image, and the
+    largest size it can be placed at without dropping below that minimum.
+
+    Args:
+        pixel_width: Image width in pixels.
+        pixel_height: Image height in pixels.
+        placed_width_mm: Placed width in millimeters. Optional if height is given.
+        placed_height_mm: Placed height in millimeters. Optional if width is given.
+        target_method: offset, digital, flexo, gravure, or screen (default offset).
+
+    Returns:
+        Dict with effective_ppi, required_ppi, status, distorted, max_size_mm,
+        and message.
+    """
+    try:
+        return image_resolution(
+            pixel_width=pixel_width,
+            pixel_height=pixel_height,
+            placed_width_mm=placed_width_mm,
+            placed_height_mm=placed_height_mm,
+            target_method=target_method,
+        )
+    except ValueError as exc:
+        return {"error": str(exc)}
 
 
 @mcp.resource("mcp-print://substrate-profiles")
