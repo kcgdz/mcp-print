@@ -41,6 +41,7 @@ mcp = FastMCP(
         "ink/cost estimation, full job quoting, imposition, booklet/spine "
         "calculation, dot gain compensation, TAC/GCR ink limiting, ICC "
         "profiles, spot color separation, barcode coverage, paper weights, "
+        "paper sizes, length units, effective image resolution, "
         "preflight checks (declared values or real PDF files), and "
         "substrate simulation. No color library is bundled: palette lookup, "
         "palette search, and spot color proximity use a local palette JSON the "

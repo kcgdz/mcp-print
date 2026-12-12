@@ -1,0 +1,23 @@
+name: Tool request
+description: Suggest a new print or color workflow tool
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: The task
+      description: What do you need to work out, and how do you do it today?
+    validations:
+      required: true
+  - type: textarea
+    id: io
+    attributes:
+      label: Inputs and outputs
+      description: What you would give the tool and what it should return
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: Formulas, standards (ISO, FOGRA, GRACoL…) or worked examples the tool should match

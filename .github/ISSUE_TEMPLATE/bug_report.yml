@@ -1,0 +1,39 @@
+name: Bug report
+description: A tool returns a wrong value, an error, or the server does not start
+labels: [bug]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Which tool, for example `ink_limit_check_tool`
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Arguments
+      description: The arguments you passed (leave out private palette data)
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you got
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: If it is a print value, say where the expected figure comes from
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: mcp-print version, Python version, and MCP client
+      placeholder: mcp-print 0.6.0, Python 3.12, Claude Code

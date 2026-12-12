@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+Three new tools (20 → 23).
+
+### Added
+- `image_resolution_tool` — effective PPI of a raster image at its placed size,
+  checked against the same per-method minimums as `preflight_check_tool`;
+  flags stretched placements and returns the largest size that still passes
+- `paper_size_tool` — ISO A0-A10, B0-B10, C0-C10, RA0-RA4, SRA0-SRA4 and
+  Letter, Legal, Tabloid (Ledger), Executive, Half Letter in mm, inches, and
+  points; landscape and bleed options; identifies a size from its dimensions
+- `unit_convert_tool` — lengths between mm, cm, inches, points, picas, and
+  pixels (pixels need a dpi)
+- `CONTRIBUTING.md` and GitHub issue templates
+
 ## v0.6.0 — 2026-09-28 (breaking)
 
 The bundled Pantone color table has been removed from the distribution because

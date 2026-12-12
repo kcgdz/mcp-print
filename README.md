@@ -53,7 +53,7 @@ Add to your Claude Code MCP config (`~/.claude/settings.json` or project `.mcp.j
 }
 ```
 
-Restart Claude Code — all twenty tools will be available immediately. Palette tools additionally need a [local palette file](#local-color-palette); without one they return an error and every other tool keeps working.
+Restart Claude Code — all twenty-three tools will be available immediately. Palette tools additionally need a [local palette file](#local-color-palette); without one they return an error and every other tool keeps working.
 
 ## Local color palette
 
@@ -131,6 +131,7 @@ Other fields are rejected rather than silently ignored. The file must be UTF-8 (
 | `dot_gain_compensation_tool` | File CMYK values that hit target tints on press — inverse of substrate simulation |
 | `ink_limit_check_tool` | Total ink coverage (TAC) check with automatic GCR reduction |
 | `full_job_quote_tool` | Imposition + sheet-based costing in one call, with local prices in any currency |
+| `image_resolution_tool` | Effective PPI of an image at its placed size, stretch detection, and the largest size that still meets the method's minimum |
 | `pdf_preflight_tool` | Preflight a real PDF file: trim/bleed boxes, font embedding, image color spaces (`pip install mcp-print[pdf]`) |
 
 ### Utilities
@@ -139,6 +140,8 @@ Other fields are rejected rather than silently ignored. The file must be UTF-8 (
 |---|---|
 | `icc_profile_info_tool` | Parse ICC/ICM profile metadata (color space, device class, version, PCS) from any `.icc` file |
 | `paper_weight_converter_tool` | Convert between GSM, lb text, and lb cover |
+| `paper_size_tool` | Standard sizes (ISO A/B/C, RA/SRA, Letter, Legal, Tabloid…) in mm, inches, and points, with bleed — or identify a size from its dimensions |
+| `unit_convert_tool` | Convert lengths between mm, cm, inches, points, picas, and pixels (at a given dpi) |
 
 ## Usage Examples
 
@@ -310,6 +313,30 @@ Being close to a palette color does not by itself mean a spot ink would be more 
 
 ---
 
+### Image Resolution
+
+> *"I have a 1800 × 1200 px photo. Is it sharp enough at 210 mm wide for offset?"*
+
+```json
+{
+  "effective_ppi": { "x": 217.7, "y": 217.7, "min": 217.7 },
+  "required_ppi": 300,
+  "status": "fail",
+  "max_size_mm": { "width": 152.4, "height": 101.6 },
+  "message": "218 PPI is well below the 300 PPI minimum for offset; use a higher-resolution image or place it smaller."
+}
+```
+
+---
+
+### Paper Sizes & Units
+
+> *"What is A5 with 3 mm bleed in points?"* → `paper_size_tool` returns trim 419.53 × 595.28 pt and 436.54 × 612.28 pt with bleed.
+
+> *"Convert 12 pt to mm"* → `unit_convert_tool` returns `4.2333` mm, plus the same length in cm, inches, and picas.
+
+---
+
 ### Preflight Check
 
 > *"Validate my file for offset printing: CMYK, 300 DPI, 3mm bleed, fonts embedded"*
@@ -437,8 +464,10 @@ pytest tests/ -v
 ```
 
 ```
-235 passed
+281 passed
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a tool.
 
 ## Acknowledgements
 
