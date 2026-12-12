@@ -27,7 +27,7 @@ class TestRegistry:
         assert {"palette_lookup_tool", "palette_search_tool", "spot_color_separator_tool"} <= names
         assert "pantone_to_cmyk_tool" not in names
         assert "pantone_search_tool" not in names
-        assert len(names) == 22
+        assert len(names) == 23
 
     def test_no_bulk_palette_resource(self) -> None:
         uris = {str(r.uri) for r in asyncio.run(mcp.list_resources())}

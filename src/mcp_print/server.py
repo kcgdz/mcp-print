@@ -31,6 +31,7 @@ from mcp_print.tools.quote import full_job_quote
 from mcp_print.tools.resolution import image_resolution
 from mcp_print.tools.spot import spot_color_separator
 from mcp_print.tools.substrate import substrate_simulator
+from mcp_print.tools.units import convert_length
 
 mcp = FastMCP(
     "mcp-print",
@@ -803,6 +804,33 @@ def paper_size_tool(
         if width_mm is not None and height_mm is not None:
             return identify_paper_size(width_mm, height_mm)
         return {"error": "Provide name, or both width_mm and height_mm"}
+    except ValueError as exc:
+        return {"error": str(exc)}
+
+
+@mcp.tool()
+def unit_convert_tool(
+    value: float,
+    from_unit: str,
+    to_unit: str,
+    dpi: float | None = None,
+) -> dict:
+    """Convert a length between millimeters, centimeters, inches, points, picas, and pixels.
+
+    Points and picas are the DTP units used by InDesign, Illustrator, and PDF
+    (72 pt = 6 pc = 1 inch). Pixel conversions need a resolution.
+
+    Args:
+        value: Length to convert.
+        from_unit: mm, cm, in, pt, pc, or px.
+        to_unit: mm, cm, in, pt, pc, or px.
+        dpi: Resolution in dots per inch, required when px is involved.
+
+    Returns:
+        Dict with result and the same length in all units (all_units).
+    """
+    try:
+        return convert_length(value, from_unit, to_unit, dpi=dpi)
     except ValueError as exc:
         return {"error": str(exc)}
 
