@@ -24,6 +24,7 @@ from mcp_print.tools.palette import (
     palette_search,
 )
 from mcp_print.tools.paper import paper_weight_convert
+from mcp_print.tools.papersize import identify_paper_size, paper_size
 from mcp_print.tools.pdfcheck import pdf_preflight
 from mcp_print.tools.preflight import preflight_check
 from mcp_print.tools.quote import full_job_quote
@@ -767,6 +768,41 @@ def image_resolution_tool(
             placed_height_mm=placed_height_mm,
             target_method=target_method,
         )
+    except ValueError as exc:
+        return {"error": str(exc)}
+
+
+@mcp.tool()
+def paper_size_tool(
+    name: str | None = None,
+    width_mm: float | None = None,
+    height_mm: float | None = None,
+    orientation: str = "portrait",
+    bleed_mm: float = 0.0,
+) -> dict:
+    """Look up a standard paper size, or identify one from its dimensions.
+
+    Pass ``name`` (A0-A10, B0-B10, C0-C10, RA0-RA4, SRA0-SRA4, Letter, Legal,
+    Tabloid/Ledger, Executive, Half Letter) to get its size in mm, inches, and
+    points — optionally in landscape and with bleed added. Or pass
+    ``width_mm`` and ``height_mm`` to find the closest named size.
+
+    Args:
+        name: Paper size name. Optional if width_mm and height_mm are given.
+        width_mm: Width to identify, in millimeters.
+        height_mm: Height to identify, in millimeters.
+        orientation: portrait (default) or landscape. Used with name.
+        bleed_mm: Bleed per side to add to the document size. Used with name.
+
+    Returns:
+        Dict with trim (and with_bleed) dimensions, or the closest match.
+    """
+    try:
+        if name:
+            return paper_size(name, orientation=orientation, bleed_mm=bleed_mm)
+        if width_mm is not None and height_mm is not None:
+            return identify_paper_size(width_mm, height_mm)
+        return {"error": "Provide name, or both width_mm and height_mm"}
     except ValueError as exc:
         return {"error": str(exc)}
 
